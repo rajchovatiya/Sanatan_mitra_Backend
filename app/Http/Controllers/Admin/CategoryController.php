@@ -19,8 +19,9 @@ class CategoryController extends Controller
 
         $categories = Category::query()
             ->when($type, fn ($q) => $q->ofType($type))
+            ->with('parent:id,name')
             ->withCount(Category::ITEM_RELATIONS)
-            ->orderBy('type')->orderBy('sort_order')->orderBy('id')
+            ->orderBy('type')->orderBy('parent_id')->orderBy('sort_order')->orderBy('id')
             ->paginate(30)->withQueryString();
 
         return view('admin.categories.index', compact('categories', 'type'));

@@ -17,7 +17,13 @@
         @forelse ($categories as $c)
             <tr>
                 <td>@if ($c->icon_path)<img class="thumb" src="{{ \App\Support\Media::url($c->icon_path) }}" alt="">@endif</td>
-                <td>{{ $c->name['en'] ?? '' }}<br><small>{{ $c->name['hi'] ?? '' }}</small></td>
+                <td>
+                    @if ($c->parent_id)<small style="color:#888">↳ </small>@endif
+                    {{ $c->name['en'] ?? '' }}<br><small>{{ $c->name['hi'] ?? '' }}</small>
+                    @if ($c->parent)
+                        <br><small style="color:#888">under {{ $c->parent->name['en'] ?? '' }}</small>
+                    @endif
+                </td>
                 <td>{{ \App\Models\Category::TYPES[$c->type] ?? $c->type }}</td>
                 <td>{{ $c->posters_count + $c->mantras_count + $c->muhurat_dates_count + $c->studio_media_count + $c->learning_videos_count }}</td>
                 <td>{{ $c->sort_order }}</td>

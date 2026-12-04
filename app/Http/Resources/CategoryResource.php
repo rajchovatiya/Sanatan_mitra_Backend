@@ -14,9 +14,13 @@ class CategoryResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'parent_id' => $this->parent_id,
             'name' => $this->tr('name'),
             'description' => $this->tr('description'),
             'icon_url' => Media::url($this->icon_path),
+            'children' => $this->whenLoaded('children', fn () =>
+                self::collection($this->children)->resolve($request)
+            ),
         ];
     }
 }

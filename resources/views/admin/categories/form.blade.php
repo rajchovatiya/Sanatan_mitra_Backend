@@ -20,6 +20,21 @@
             @endif
         </label>
 
+        <label>Parent category (optional — leave empty for a top-level category)
+            <select name="parent_id">
+                <option value="">— None (top level) —</option>
+                @foreach (\App\Models\Category::where('type', old('type', $category->type))
+                    ->whereNull('parent_id')
+                    ->where('id', '!=', $category->id ?: 0)
+                    ->orderBy('sort_order')->orderBy('id')
+                    ->get(['id', 'name']) as $parent)
+                    <option value="{{ $parent->id }}" @selected(old('parent_id', $category->parent_id) == $parent->id)>
+                        {{ $parent->tr('name') }}
+                    </option>
+                @endforeach
+            </select>
+        </label>
+
         <x-admin.lang-input name="name" label="Name" :value="$category->name ?? []" />
         <x-admin.lang-input name="description" label="Description (optional, e.g. about this muhurat)" :value="$category->description ?? []" textarea :required="false" />
 

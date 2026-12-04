@@ -6,10 +6,11 @@ use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Cache;
 
-#[Fillable(['type', 'name', 'description', 'icon_path', 'sort_order', 'is_active'])]
+#[Fillable(['type', 'parent_id', 'name', 'description', 'icon_path', 'sort_order', 'is_active'])]
 class Category extends Model
 {
     use HasTranslations;
@@ -51,9 +52,25 @@ class Category extends Model
         $q->where('type', $type);
     }
 
+    /** Only top-level categories (no parent). */
+    public function scopeTopLevel(Builder $q): void
+    {
+        $q->whereNull('parent_id');
+    }
+
     public function scopeVisible(Builder $q): void
     {
         $q->where('is_active', true)->orderBy('sort_order')->orderBy('id');
+    }
+
+    public function parent(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'parent_id');
+    }
+
+    public function children(): HasMany
+    {
+        return $this->hasMany(self::class, 'parent_id')->visible();
     }
 
     public function posters(): HasMany
