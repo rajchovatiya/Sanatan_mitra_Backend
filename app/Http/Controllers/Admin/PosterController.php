@@ -18,13 +18,15 @@ class PosterController extends Controller
     public function index(Request $request): View
     {
         $category = $request->integer('category') ?: null;
+        // Grid of pictures or a list with details; 100 a page either way.
+        $view = $request->query('view') === 'list' ? 'list' : 'grid';
 
         $posters = Poster::with('category:id,name')
             ->when($category, fn ($q) => $q->where('category_id', $category))
             ->latest('id')
-            ->paginate(24)->withQueryString();
+            ->paginate(100)->withQueryString();
 
-        return view('admin.posters.index', ['posters' => $posters, 'category' => $category, 'categories' => $this->categories()]);
+        return view('admin.posters.index', ['posters' => $posters, 'category' => $category, 'categories' => $this->categories(), 'view' => $view]);
     }
 
     public function create(): View
@@ -53,6 +55,14 @@ class PosterController extends Controller
         $poster->update($data);
 
         return redirect()->route('admin.posters.index')->with('status', 'Poster saved.');
+    }
+
+    /** "Show in All" on / off straight from the list. */
+    public function toggleInAll(Poster $poster): RedirectResponse
+    {
+        $poster->update(['in_all' => ! $poster->in_all]);
+
+        return back()->with('status', $poster->in_all ? 'Now shown in "All" too.' : 'Removed from "All" (still in its category).');
     }
 
     public function destroy(Poster $poster): RedirectResponse

@@ -36,6 +36,11 @@
             Poster is full of text: put the user's name and contacts in a strip <b>below</b> the picture (not over it)
         </label>
 
+        <label class="check">
+            <input type="checkbox" name="in_all" value="1" @checked(old('in_all', $poster->in_all ?? true))>
+            Show in the app's <b>"All"</b> feed too (untick: shown only inside its own category)
+        </label>
+
 
         <fieldset class="langs">
             <legend>Show first on these days (optional)</legend>

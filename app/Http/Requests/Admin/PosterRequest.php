@@ -11,7 +11,7 @@ class PosterRequest extends ContentRequest
     {
         parent::prepareForValidation();
         // An unticked checkbox is not sent at all.
-        $this->merge(['footer_below' => $this->boolean('footer_below'), 'show_date' => $this->boolean('show_date')]);
+        $this->merge(['footer_below' => $this->boolean('footer_below'), 'in_all' => $this->boolean('in_all'), 'show_date' => $this->boolean('show_date')]);
         // Ticked days as whole numbers; none ticked = no particular day.
         $days = collect((array) $this->input('weekdays', []))->map(fn ($d) => (int) $d)->filter()->unique()->sort()->values()->all();
         $this->merge(['weekdays' => $days ?: null]);
@@ -25,6 +25,7 @@ class PosterRequest extends ContentRequest
             'image' => $this->imageRules($this->isCreate()),
             'frame' => ['required', Rule::in(Poster::FRAMES)],
             'footer_below' => ['boolean'],
+            'in_all' => ['boolean'],
             'show_date' => ['boolean'],
             'date_position' => ['nullable', Rule::in(array_keys(Poster::DATE_POSITIONS))],
             'date_on' => ['nullable', 'date_format:Y-m-d'],

@@ -19,6 +19,8 @@ class PosterResource extends JsonResource
             'image_url' => Media::url($this->image_path),
             'frame' => $this->frame,
             'footer_below' => (bool) $this->footer_below,
+            // False: only in its own category, not in the app's mixed "All" feed.
+            'in_all' => (bool) ($this->in_all ?? true),
             // Date badge: corner, and a fixed date or null (= the day it is shared).
             'show_date' => (bool) $this->show_date,
             'date_position' => $this->date_position ?? 'top_right',

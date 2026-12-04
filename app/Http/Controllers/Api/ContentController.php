@@ -45,7 +45,7 @@ class ContentController extends Controller
             ->when($request->integer('weekday'), fn ($q, $day) => $q->whereJsonContains('weekdays', $day))
             // "Today All": the posters the admin picked for this date.
             ->when($request->input('date'), fn ($q, $date) => $q->whereDate('today_on', $date))
-            ->select(['id', 'category_id', 'title', 'image_path', 'frame', 'footer_below', 'show_date', 'date_position', 'date_on', 'weekdays', 'today_on'])
+            ->select(['id', 'category_id', 'title', 'image_path', 'frame', 'footer_below', 'in_all', 'show_date', 'date_position', 'date_on', 'weekdays', 'today_on'])
             ->paginate(self::PER_PAGE);
 
         return PosterResource::collection($posters);

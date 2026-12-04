@@ -8,14 +8,14 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['category_id', 'title', 'image_path', 'frame', 'footer_below', 'show_date', 'date_position', 'date_on', 'weekdays', 'today_on', 'show_from', 'sort_order', 'is_active'])]
+#[Fillable(['category_id', 'title', 'image_path', 'frame', 'footer_below', 'in_all', 'show_date', 'date_position', 'date_on', 'weekdays', 'today_on', 'show_from', 'sort_order', 'is_active'])]
 class Poster extends Model
 {
     use HasTranslations;
 
     public const FRAMES = ['classic', 'bottom_band', 'side_photo', 'minimal'];
 
-    protected $attributes = ['frame' => 'classic', 'footer_below' => false, 'show_date' => false, 'date_position' => 'top_right', 'sort_order' => 0, 'is_active' => true];
+    protected $attributes = ['frame' => 'classic', 'footer_below' => false, 'in_all' => true, 'show_date' => false, 'date_position' => 'top_right', 'sort_order' => 0, 'is_active' => true];
 
     /** Corners where the date badge can sit. */
     /** Days of the week (ISO: 1 = Monday … 7 = Sunday). */
@@ -25,7 +25,7 @@ class Poster extends Model
 
     protected function casts(): array
     {
-        return ['title' => 'array', 'show_from' => 'date:Y-m-d', 'is_active' => 'boolean', 'footer_below' => 'boolean', 'show_date' => 'boolean', 'date_on' => 'date:Y-m-d', 'weekdays' => 'array', 'today_on' => 'date:Y-m-d'];
+        return ['title' => 'array', 'show_from' => 'date:Y-m-d', 'is_active' => 'boolean', 'footer_below' => 'boolean', 'in_all' => 'boolean', 'show_date' => 'boolean', 'date_on' => 'date:Y-m-d', 'weekdays' => 'array', 'today_on' => 'date:Y-m-d'];
     }
 
     /** Active, already released, in admin order. */
